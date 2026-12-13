@@ -21,10 +21,10 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/configure-pages@v5
-      - name: Verify and unpack the approved V9 build
+      - name: Verify and unpack the approved V10 build
         run: |
-          echo 'e3aa71e03f08e9f5bdb1aa45629defeceb5c5f03f8843669d3ee4219c0059afb  Portfolio-Motion-GitHub-Pages.zip' | sha256sum --check
-          unzip -q 'Portfolio-Motion-GitHub-Pages.zip' -d _site
+          echo '3935863b95f8ef27b8059ebf084000a6a9cfe6b76ebe9cce8c39fb239e050cf4  Portfolio-Sculpture-GitHub-Pages.zip' | sha256sum --check
+          unzip -q 'Portfolio-Sculpture-GitHub-Pages.zip' -d _site
           test -f _site/index.html
           test -f _site/cases/first/index.html
           test -f _site/cases/second/index.html

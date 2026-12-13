@@ -1,19 +1,15 @@
 name: Publish portfolio
-
 on:
   push:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
   group: pages
   cancel-in-progress: false
-
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -25,10 +21,10 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/configure-pages@v5
-      - name: Verify and unpack the approved V8 build
+      - name: Verify and unpack the approved V9 build
         run: |
-          echo 'c3e7cc6cdb82fa023d1f99a02c0f05dec4313d81052f3d05d975f3dc79be34e8  Published Content.zip' | sha256sum --check
-          unzip -q 'Published Content.zip' -d _site
+          echo 'e3aa71e03f08e9f5bdb1aa45629defeceb5c5f03f8843669d3ee4219c0059afb  Portfolio-Motion-GitHub-Pages.zip' | sha256sum --check
+          unzip -q 'Portfolio-Motion-GitHub-Pages.zip' -d _site
           test -f _site/index.html
           test -f _site/cases/first/index.html
           test -f _site/cases/second/index.html

@@ -21,17 +21,15 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/configure-pages@v5
-      - name: Verify and unpack the approved V17 build
+      - name: Verify and unpack the approved V18 build
         run: |
-          echo '88aae25651f122151b0c6ff65e9eefd0b08789d863c022597ce090e9876fbf9a  Portfolio-Star17.zip' | sha256sum --check
-          unzip -q 'Portfolio-Star17.zip' -d _site
+          echo '463842f0f47ef7be946fa8e48221aac6607b026160b9fe3b926b8511ff04b1c1  Portfolio-Iskra18.zip' | sha256sum --check
+          unzip -q 'Portfolio-Iskra18.zip' -d _site
           test -f _site/index.html
-          test -f _site/cases/first/index.html
-          test -f _site/cases/second/index.html
-          test -f _site/cases/third/index.html
-          test -f _site/cases/fourth/index.html
-          test -f _site/cases/fifth/index.html
-          test -f _site/cases/sixth/index.html
+          test -s _site/story.js
+          test -s _site/story.css
+          for i in 0 1 2 3 4 5; do test -s "_site/assets/$i.svg"; done
+          test ! -d _site/cases
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

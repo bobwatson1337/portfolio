@@ -21,10 +21,10 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/configure-pages@v5
-      - name: Verify and unpack the approved V16 build
+      - name: Verify and unpack the approved V17 build
         run: |
-          echo '43f5a96d599cd7e788916a79b34f7d1d0b416570a3882e7913824f4e97acb035  Portfolio-Index16.zip' | sha256sum --check
-          unzip -q 'Portfolio-Index16.zip' -d _site
+          echo '88aae25651f122151b0c6ff65e9eefd0b08789d863c022597ce090e9876fbf9a  Portfolio-Star17.zip' | sha256sum --check
+          unzip -q 'Portfolio-Star17.zip' -d _site
           test -f _site/index.html
           test -f _site/cases/first/index.html
           test -f _site/cases/second/index.html

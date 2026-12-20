@@ -21,10 +21,10 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/configure-pages@v5
-      - name: Verify and unpack the approved V18 build
+      - name: Verify and unpack the approved V19 build
         run: |
-          echo '463842f0f47ef7be946fa8e48221aac6607b026160b9fe3b926b8511ff04b1c1  Portfolio-Iskra18.zip' | sha256sum --check
-          unzip -q 'Portfolio-Iskra18.zip' -d _site
+          echo '5143dbdc31918ee211f00aca906a4de2e2b6cd779d434660cfe1d4791ac0581e  Portfolio-Iskra19.zip' | sha256sum --check
+          unzip -q 'Portfolio-Iskra19.zip' -d _site
           test -f _site/index.html
           test -s _site/story.js
           test -s _site/story.css

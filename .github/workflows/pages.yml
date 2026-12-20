@@ -21,13 +21,17 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/configure-pages@v5
-      - name: Verify and unpack the approved V15 build
+      - name: Verify and unpack the approved V16 build
         run: |
-          echo 'f1993e962105232d6323f70128e173ff150e0cd55c073fac1ba9a854f650d1d5  Portfolio-Flight15.zip' | sha256sum --check
-          unzip -q 'Portfolio-Flight15.zip' -d _site
+          echo '43f5a96d599cd7e788916a79b34f7d1d0b416570a3882e7913824f4e97acb035  Portfolio-Index16.zip' | sha256sum --check
+          unzip -q 'Portfolio-Index16.zip' -d _site
           test -f _site/index.html
           test -f _site/cases/first/index.html
           test -f _site/cases/second/index.html
+          test -f _site/cases/third/index.html
+          test -f _site/cases/fourth/index.html
+          test -f _site/cases/fifth/index.html
+          test -f _site/cases/sixth/index.html
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

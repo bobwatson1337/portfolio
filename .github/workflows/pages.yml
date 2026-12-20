@@ -21,10 +21,10 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/configure-pages@v5
-      - name: Verify and unpack the approved V13 build
+      - name: Verify and unpack the approved V15 build
         run: |
-          echo 'ae942d9b9945a696a469e6e910d1016cae10a3dea1c6c8791d3a0400338cce64  Portfolio-Halftone13-GitHub-Pages.zip' | sha256sum --check
-          unzip -q 'Portfolio-Halftone13-GitHub-Pages.zip' -d _site
+          echo 'f1993e962105232d6323f70128e173ff150e0cd55c073fac1ba9a854f650d1d5  Portfolio-Flight15.zip' | sha256sum --check
+          unzip -q 'Portfolio-Flight15.zip' -d _site
           test -f _site/index.html
           test -f _site/cases/first/index.html
           test -f _site/cases/second/index.html

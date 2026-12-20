@@ -23,7 +23,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Verify and unpack the approved V21 build
         run: |
-          echo '535361254b40c6b99c6530ed5ee3d3c39c4e32aadb47ecd0824eb17c5ac184d1  Portfolio-Iskra19.zip' | sha256sum --check
+          echo '535361254b40c6b99c6530ed5ee3d3c39c4e32aadb47ecd0824eb17c5ac184d1  Portfolio-Iskra21.zip' | sha256sum --check
           unzip -q 'Portfolio-Iskra21.zip' -d _site
           test -f _site/index.html
           test -s _site/story.js
